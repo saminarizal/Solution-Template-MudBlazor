@@ -1,0 +1,2 @@
+wwwroot\favicon.ico
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp\wwwroot\favicon.ico

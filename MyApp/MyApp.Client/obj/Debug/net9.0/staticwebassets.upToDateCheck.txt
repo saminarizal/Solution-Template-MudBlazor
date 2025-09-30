@@ -1,0 +1,4 @@
+wwwroot\appsettings.Development.json
+wwwroot\appsettings.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\wwwroot\appsettings.Development.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\wwwroot\appsettings.json

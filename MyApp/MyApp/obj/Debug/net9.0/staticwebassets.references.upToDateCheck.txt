@@ -1,0 +1,7 @@
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\samin\OneDrive\Documents\Solution Template MudBlazor\MyApp\MyApp.Client\obj\Debug\net9.0\staticwebassets.build.json

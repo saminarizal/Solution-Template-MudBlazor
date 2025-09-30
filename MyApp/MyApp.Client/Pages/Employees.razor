@@ -1,0 +1,137 @@
+﻿@page "/employees"
+@inject EmployeeService EmployeeService
+@using MyApp.Client.Models
+@using MudBlazor
+@using MyApp.Client.Services
+
+<PageTitle>Daftar Karyawan</PageTitle>
+
+<MudPaper Class="pa-4" Elevation="2">
+
+  
+  @*   <MudText Typo="Typo.h5" Class="mb-4">📋 Daftar Karyawan</MudText>
+
+   
+    <MudTextField @bind-Value="_searchString" Placeholder="Nama atau Jabatan" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" Class="mb-4" />
+ *@    <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => AddEmployee())">
+        ➕ Tambah Karyawan
+    </MudButton>
+    <MudTable Items="@FilteredEmployees" Hover="true" Dense="true" Bordered="true" Striped="true" Class="mt-4">
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">📋 Daftar Karyawan</MudText>
+            <MudSpacer />
+            <MudTextField @bind-Value="_searchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+        </ToolBarContent>
+        <HeaderContent>
+            <MudTh>ID</MudTh>
+            <MudTh>Nama</MudTh>
+            <MudTh>Jabatan</MudTh>
+            <MudTh>Email</MudTh>
+            <MudTh>Tanggal Masuk</MudTh>
+            <MudTh>Aksi</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="ID">@context.Id</MudTd>
+            <MudTd DataLabel="Nama">@context.Nama</MudTd>
+            <MudTd DataLabel="Jabatan">@context.Jabatan</MudTd>
+            <MudTd DataLabel="Email">@context.Email</MudTd>
+            <MudTd DataLabel="Tanggal Masuk">
+                @(context.TanggalMasuk.HasValue? context.TanggalMasuk.Value.ToString("dd/MM/yyyy") : "-")
+            </MudTd>
+            <MudTd>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Info" OnClick="() => EditEmployee(context)" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="() => DeleteEmployee(context.Id)" />
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="new int[] { 10, 25, 50, 100 }" />
+        </PagerContent>
+    </MudTable>
+</MudPaper>
+
+<MudDialog @bind-IsVisible="_dialogVisible" MaxWidth="MaxWidth.Small" CloseOnEscapeKey="true">
+    <DialogContent>
+        <MudText Typo="Typo.h6">@(_isEdit ? "✏️ Edit Karyawan" : "➕ Tambah Karyawan")</MudText>
+
+        <MudTextField @bind-Value="_currentEmployee.Nama" Label="Nama" Required="true" />
+        <MudTextField @bind-Value="_currentEmployee.Jabatan" Label="Jabatan" Required="true" />
+        <MudTextField @bind-Value="_currentEmployee.Email" Label="Email" Required="true" />
+        <MudDatePicker @bind-Date="_currentEmployee.TanggalMasuk" Label="Tanggal Masuk" />
+
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="SaveEmployee" Color="Color.Primary">Simpan</MudButton>
+        <MudButton OnClick="() => _dialogVisible = false" Color="Color.Secondary">Batal</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private string _searchString = ""; // string untuk filter
+    private List<Employee> _employees = new List<Employee>(); // daftar semua karyawan
+   
+    private Employee _currentEmployee = new();
+    private bool _dialogVisible = false;
+    private bool _isEdit = false;
+
+
+
+
+
+
+
+
+
+
+    // FilteredEmployees akan menampilkan daftar yang sudah difilter
+    private IEnumerable<Employee> FilteredEmployees => _employees.Where(e =>
+        string.IsNullOrWhiteSpace(_searchString) ||
+        (e.Nama?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ?? false) ||
+        (e.Jabatan?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ?? false)
+    );
+
+
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        _employees = await EmployeeService.GetEmployeesAsync();
+    }
+
+    private void AddEmployee()
+    {
+        _currentEmployee = new Employee { TanggalMasuk = DateTime.Today };
+        _isEdit = false;
+        _dialogVisible = true;
+    }
+
+    private void EditEmployee(Employee emp)
+    {
+        _currentEmployee = new Employee
+        {
+            Id = emp.Id,
+            Nama = emp.Nama,
+            Jabatan = emp.Jabatan,
+            Email = emp.Email,
+            TanggalMasuk = emp.TanggalMasuk
+        };
+        _isEdit = true;
+        _dialogVisible = true;
+    }
+
+    private async Task SaveEmployee()
+    {
+        if (_isEdit)
+            await EmployeeService.UpdateEmployeeAsync(_currentEmployee);
+        else
+            await EmployeeService.AddEmployeeAsync(_currentEmployee);
+
+        _employees = await EmployeeService.GetEmployeesAsync();
+        _dialogVisible = false;
+    }
+
+    private async Task DeleteEmployee(int id)
+    {
+        await EmployeeService.DeleteEmployeeAsync(id);
+        _employees = await EmployeeService.GetEmployeesAsync();
+    }
+}
